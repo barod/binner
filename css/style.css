@@ -70,7 +70,9 @@ ul { list-style: none; margin: 0; padding: 0; }
       rgba(38, 30, 24, 0.62) 36%,
       rgba(38, 30, 24, 0.3) 50%,
       rgba(38, 30, 24, 0) 62%),
-    linear-gradient(180deg, rgba(38, 30, 24, 0.25) 0%, rgba(38, 30, 24, 0) 35%);
+    linear-gradient(180deg, rgba(38, 30, 24, 0.25) 0%, rgba(38, 30, 24, 0) 35%),
+    /* deepens the bottom edge so the partner logos stay readable on the photo */
+    linear-gradient(0deg, rgba(30, 24, 19, 0.75) 0%, rgba(30, 24, 19, 0.35) 9rem, rgba(30, 24, 19, 0) 15rem);
 }
 
 /* ---------- Nav ---------- */
@@ -223,11 +225,7 @@ ul { list-style: none; margin: 0; padding: 0; }
   display: flex;
   align-items: center;
   gap: clamp(1.25rem, 3vw, 3rem);
-  padding: 1.1rem var(--gutter);
-  background: rgba(30, 24, 19, 0.55);
-  -webkit-backdrop-filter: blur(10px);
-          backdrop-filter: blur(10px);
-  border-top: 1px solid var(--divider);
+  padding: 1.1rem var(--gutter) 1.5rem;
 }
 .partners__title {
   flex-shrink: 0;
@@ -355,7 +353,7 @@ ul { list-style: none; margin: 0; padding: 0; }
   .hero__content { flex: none; justify-content: flex-start; padding: 3rem var(--gutter) 1rem; }
   .hero__features h2 { white-space: normal; }
   .hero__features p { max-width: 22rem; }
-  .partners { order: 4; flex-direction: column; align-items: stretch; gap: 0.5rem; padding-block: 1rem; background: #2e2620; }
+  .partners { order: 4; flex-direction: column; align-items: stretch; gap: 0.5rem; padding-block: 1rem; }
   .partners__title { padding: 0; border: 0; font-size: 0.9rem; }
   .hero__features { grid-template-columns: 1fr; gap: 1.25rem; }
   .hero__features li {
