@@ -58,9 +58,34 @@
         </li>
       </ul>
     </div>
+
+    <!-- Partners: replace each logo file and href with your partner's logo and website -->
+    <section class="partners" aria-labelledby="partners-title">
+      <h2 class="partners__title" id="partners-title">Our Partners</h2>
+      <div class="partners__viewport">
+        <ul class="partners__track">
+          <li><a href="#" target="_blank" rel="noopener"><img src="assets/partners/partner-1.svg" alt="Partner 01" width="190" height="40" /></a></li>
+          <li><a href="#" target="_blank" rel="noopener"><img src="assets/partners/partner-2.svg" alt="Partner 02" width="190" height="40" /></a></li>
+          <li><a href="#" target="_blank" rel="noopener"><img src="assets/partners/partner-3.svg" alt="Partner 03" width="190" height="40" /></a></li>
+          <li><a href="#" target="_blank" rel="noopener"><img src="assets/partners/partner-4.svg" alt="Partner 04" width="190" height="40" /></a></li>
+          <li><a href="#" target="_blank" rel="noopener"><img src="assets/partners/partner-5.svg" alt="Partner 05" width="190" height="40" /></a></li>
+          <li><a href="#" target="_blank" rel="noopener"><img src="assets/partners/partner-6.svg" alt="Partner 06" width="190" height="40" /></a></li>
+        </ul>
+      </div>
+    </section>
   </header>
 
   <script>
+    // Duplicate the partner list once so the scroll loops without a gap
+    const track = document.querySelector('.partners__track');
+    [...track.children].forEach((li) => {
+      const copy = li.cloneNode(true);
+      copy.setAttribute('aria-hidden', 'true');
+      copy.querySelector('a').tabIndex = -1;
+      track.appendChild(copy);
+    });
+    track.classList.add('is-looping');
+
     const toggle = document.querySelector('.nav__toggle');
     const menu = document.getElementById('nav-menu');
     toggle.addEventListener('click', () => {

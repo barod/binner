@@ -159,7 +159,7 @@ ul { list-style: none; margin: 0; padding: 0; }
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding: 3rem var(--gutter) 6rem;
+  padding: 3rem var(--gutter) 3.5rem;
   max-width: min(56rem, 100%);
 }
 
@@ -215,6 +215,66 @@ ul { list-style: none; margin: 0; padding: 0; }
   font-size: clamp(0.85rem, 0.95vw, 0.98rem);
   line-height: 1.45;
   color: var(--ink-soft);
+}
+
+/* ---------- Partners strip ---------- */
+.partners {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: clamp(1.25rem, 3vw, 3rem);
+  padding: 1.1rem var(--gutter);
+  background: rgba(30, 24, 19, 0.55);
+  -webkit-backdrop-filter: blur(10px);
+          backdrop-filter: blur(10px);
+  border-top: 1px solid var(--divider);
+}
+.partners__title {
+  flex-shrink: 0;
+  margin: 0;
+  padding-right: clamp(1.25rem, 3vw, 3rem);
+  border-right: 1px solid var(--divider);
+  font-size: clamp(0.95rem, 1.05vw, 1.1rem);
+  font-weight: 600;
+  color: var(--ink);
+  white-space: nowrap;
+}
+.partners__viewport {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+          mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+}
+.partners__track {
+  display: flex;
+  width: max-content;
+}
+.partners__track li { flex: none; padding: 0 clamp(1.5rem, 2.6vw, 2.75rem); }
+.partners__track a {
+  display: block;
+  padding: 0.5rem 0;
+  border-radius: 6px;
+}
+.partners__track img {
+  height: clamp(26px, 2.4vw, 34px);
+  width: auto;
+  /* Shows every logo in cream so mixed brand colours sit calmly on the photo */
+  filter: brightness(0) invert(1);
+  opacity: 0.7;
+  transition: opacity 0.2s ease;
+}
+.partners__track a:hover img,
+.partners__track a:focus-visible img { opacity: 1; }
+.partners__track a:focus-visible { outline: 2px solid var(--orange); outline-offset: 4px; }
+
+.partners__track.is-looping { animation: partners-scroll 32s linear infinite; }
+.partners__viewport:hover .partners__track,
+.partners__viewport:focus-within .partners__track { animation-play-state: paused; }
+
+@keyframes partners-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
 }
 
 /* ---------- Responsive ---------- */
@@ -295,6 +355,8 @@ ul { list-style: none; margin: 0; padding: 0; }
   .hero__content { flex: none; justify-content: flex-start; padding: 3rem var(--gutter) 1rem; }
   .hero__features h2 { white-space: normal; }
   .hero__features p { max-width: 22rem; }
+  .partners { order: 4; flex-direction: column; align-items: stretch; gap: 0.5rem; padding-block: 1rem; background: #2e2620; }
+  .partners__title { padding: 0; border: 0; font-size: 0.9rem; }
   .hero__features { grid-template-columns: 1fr; gap: 1.25rem; }
   .hero__features li {
     padding: 0 0 0 1rem;
@@ -306,4 +368,6 @@ ul { list-style: none; margin: 0; padding: 0; }
 
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; }
+  .partners__track.is-looping { animation: none; }
+  .partners__viewport { overflow-x: auto; }
 }
