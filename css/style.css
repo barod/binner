@@ -6,10 +6,23 @@
   --ink-soft: #d8cabd;
   --wall: #4c4036;
   --divider: rgba(246, 238, 230, 0.28);
+  --mark-top: #f6eee6;
+  --logo-filter: brightness(0) invert(1);
+  --fade: 0.45s ease;
   --gutter: clamp(1.25rem, 6.2vw, 6.5rem);
   --font-body: "DM Sans", system-ui, sans-serif;
   --font-display: "Poppins", "Arial Black", sans-serif;
   --font-brand: "Fraunces", Georgia, serif;
+}
+
+/* Colours used while the light (books) photo is showing */
+.hero[data-tone="light"] {
+  --ink: #2b2420;
+  --ink-soft: #5a4d44;
+  --orange-text: #f05a1e;
+  --divider: rgba(90, 70, 55, 0.3);
+  --mark-top: #00254c;
+  --logo-filter: brightness(0);
 }
 
 *,
@@ -39,13 +52,72 @@ ul { list-style: none; margin: 0; padding: 0; }
   isolation: isolate;
   background: var(--wall); /* matches the photo's wall so the image can sit low */
 }
+.hero,
+.brand__name, .brand__mark-top, .nav__menu a, .nav__toggle span,
+.hero__eyebrow, .hero__eyebrow::after, .hero__title, .hero__features li,
+.hero__features h2, .hero__features p, .partners__title {
+  transition: color var(--fade), background-color var(--fade), border-color var(--fade), fill var(--fade);
+}
 
 .hero__bg {
   position: absolute;
   inset: 0;
   z-index: -2;
 }
-.hero__bg img {
+.slide {
+  position: absolute;
+  inset: 0;
+  transform: translateX(100%);
+  visibility: hidden;
+}
+.slide.is-active,
+.slide.is-prev {
+  visibility: visible;
+  transition: transform 0.9s cubic-bezier(0.65, 0, 0.35, 1);
+}
+.slide.is-active { transform: none; }
+.slide.is-prev { transform: translateX(-100%); }
+
+/* Shading over each photo so the text reads cleanly */
+.slide::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.slide--family { background: var(--wall); }
+.slide--family::after {
+  background:
+    linear-gradient(90deg,
+      rgba(38, 30, 24, 0.7) 0%,
+      rgba(38, 30, 24, 0.62) 36%,
+      rgba(38, 30, 24, 0.3) 50%,
+      rgba(38, 30, 24, 0) 62%),
+    linear-gradient(180deg, rgba(38, 30, 24, 0.25) 0%, rgba(38, 30, 24, 0) 35%),
+    /* deepens the bottom edge so the partner logos stay readable on the photo */
+    linear-gradient(0deg, rgba(30, 24, 19, 0.75) 0%, rgba(30, 24, 19, 0.35) 9rem, rgba(30, 24, 19, 0) 15rem);
+}
+.slide--books { background: #e7ddd5; }
+.slide--books::after {
+  background:
+    linear-gradient(90deg,
+      rgba(245, 239, 234, 0.85) 0%,
+      rgba(245, 239, 234, 0.7) 36%,
+      rgba(245, 239, 234, 0.25) 50%,
+      rgba(245, 239, 234, 0) 60%),
+    linear-gradient(0deg, rgba(245, 239, 234, 0.6) 0%, rgba(245, 239, 234, 0) 9rem);
+}
+.slide--books img {
+  position: absolute;
+  top: 0;
+  right: 0;
+  height: 100%;
+  width: auto;
+  max-width: none;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 30%);
+          mask-image: linear-gradient(90deg, transparent 0%, #000 30%);
+}
+
+.slide--family img {
   position: absolute;
   right: -7%;
   bottom: 0;
@@ -56,23 +128,6 @@ ul { list-style: none; margin: 0; padding: 0; }
   object-position: 80% bottom;
   -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 14%);
           mask-image: linear-gradient(180deg, transparent 0%, #000 14%);
-}
-
-/* Gentle darkening on the left so the text reads cleanly */
-.hero::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background:
-    linear-gradient(90deg,
-      rgba(38, 30, 24, 0.7) 0%,
-      rgba(38, 30, 24, 0.62) 36%,
-      rgba(38, 30, 24, 0.3) 50%,
-      rgba(38, 30, 24, 0) 62%),
-    linear-gradient(180deg, rgba(38, 30, 24, 0.25) 0%, rgba(38, 30, 24, 0) 35%),
-    /* deepens the bottom edge so the partner logos stay readable on the photo */
-    linear-gradient(0deg, rgba(30, 24, 19, 0.75) 0%, rgba(30, 24, 19, 0.35) 9rem, rgba(30, 24, 19, 0) 15rem);
 }
 
 /* ---------- Nav ---------- */
@@ -91,7 +146,8 @@ ul { list-style: none; margin: 0; padding: 0; }
   gap: 0.85rem;
   flex-shrink: 0;
 }
-.brand__mark { width: clamp(34px, 3.1vw, 52px); height: auto; }
+.brand__mark { width: clamp(34px, 3.1vw, 52px); height: auto; aspect-ratio: 850 / 1170; }
+.brand__mark-top { fill: var(--mark-top); }
 .brand__name {
   font-family: var(--font-brand);
   font-weight: 600;
@@ -257,10 +313,10 @@ ul { list-style: none; margin: 0; padding: 0; }
 .partners__track img {
   height: clamp(26px, 2.4vw, 34px);
   width: auto;
-  /* Shows every logo in cream so mixed brand colours sit calmly on the photo */
-  filter: brightness(0) invert(1);
+  /* Shows every logo in one tone (cream or dark, to suit the photo) so mixed brand colours sit calmly */
+  filter: var(--logo-filter);
   opacity: 0.7;
-  transition: opacity 0.2s ease;
+  transition: opacity 0.2s ease, filter var(--fade);
 }
 .partners__track a:hover img,
 .partners__track a:focus-visible img { opacity: 1; }
@@ -282,7 +338,7 @@ ul { list-style: none; margin: 0; padding: 0; }
 
 /* Laptops / landscape tablets: slide the photo right, tighten the features */
 @media (min-width: 861px) and (max-width: 1440px) {
-  .hero__bg img {
+  .slide--family img {
     left: 10%;
     right: auto;
     width: 92%;
@@ -302,7 +358,8 @@ ul { list-style: none; margin: 0; padding: 0; }
 }
 
 @media (min-width: 861px) and (max-width: 1100px) {
-  .hero__bg img { left: 30%; width: 80%; min-height: 58%; object-position: 35% bottom; }
+  .slide--family img { left: 30%; width: 80%; min-height: 58%; object-position: 35% bottom; }
+  .slide--books img { right: -14%; }
   .hero__features { grid-template-columns: repeat(3, minmax(0, 10rem)); }
   .hero__features li { padding: 0 1rem; }
 }
@@ -319,6 +376,7 @@ ul { list-style: none; margin: 0; padding: 0; }
     margin: 0;
     padding: 0.5rem 1.25rem;
     background: rgba(43, 35, 29, 0.97);
+    color: #f6eee6;
     border-radius: 16px;
     box-shadow: 0 18px 40px rgba(0, 0, 0, 0.3);
     opacity: 0;
@@ -328,28 +386,36 @@ ul { list-style: none; margin: 0; padding: 0; }
   }
   .nav__menu.is-open { opacity: 1; visibility: visible; transform: none; }
   .nav__menu li + li { border-top: 1px solid var(--divider); }
-  .nav__menu a { display: block; padding: 0.9rem 0; }
+  .nav__menu a { display: block; padding: 0.9rem 0; color: #f6eee6; }
+  .nav__menu li + li { border-color: rgba(246, 238, 230, 0.2); }
   .nav__menu a::after { bottom: 0.55rem; right: auto; width: 2rem; }
 
   /* Stack: text first, photo below */
-  .hero { background: var(--wall); }
-  .hero::before { display: none; }
+  .hero[data-tone="light"] { background: #ece3dc; }
   .hero__bg {
     position: relative;
     inset: auto;
     z-index: 0;
     order: 3;
     margin-top: auto;
-  }
-  .hero__bg img {
-    position: static;
-    width: 100%;
     height: clamp(280px, 70vw, 460px);
+  }
+  .slide { background: none; }
+  .slide::after { display: none; }
+  .slide img,
+  .slide--family img,
+  .slide--books img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
     min-height: 0;
+    object-fit: cover;
     object-position: 74% center;
     -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 22%);
             mask-image: linear-gradient(180deg, transparent 0%, #000 22%);
   }
+  .slide--books img { object-position: center 60%; }
   .hero__content { flex: none; justify-content: flex-start; padding: 3rem var(--gutter) 1rem; }
   .hero__features h2 { white-space: normal; }
   .hero__features p { max-width: 22rem; }
@@ -368,4 +434,9 @@ ul { list-style: none; margin: 0; padding: 0; }
   * { transition: none !important; }
   .partners__track.is-looping { animation: none; }
   .partners__viewport { overflow-x: auto; }
+  /* Photos swap with a fade instead of sliding */
+  .slide { transform: none; opacity: 0; }
+  .slide.is-active, .slide.is-prev { transition: opacity 0.9s ease !important; }
+  .slide.is-active { opacity: 1; }
+  .slide.is-prev { transform: none; opacity: 0; }
 }

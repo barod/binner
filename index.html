@@ -4,25 +4,36 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Binner — Photobook Custom</title>
-  <meta name="claude:search" content="A website hero header for Binner, a custom photobook brand. It shows the Binner logo, a navigation bar, a large orange PHOTOBOOK CUSTOM headline and three feature highlights over a warm photo of a family reading a photobook on a sofa. Also called a landing page hero or homepage banner." />
+  <meta name="claude:search" content="A website hero header for Binner, a custom photobook brand. It shows the Binner logo, a navigation bar, a large orange PHOTOBOOK CUSTOM headline and three feature highlights over background photos that slide every few seconds: a family reading a photobook on a sofa, and a stack of linen-covered photobooks on soft fabric. Also called a landing page hero or homepage banner." />
   <meta name="description" content="Binner crafts premium custom photobooks, tailored to your style and made to keep your memories safe." />
   <link rel="icon" type="image/svg+xml" href="assets/images/logo-mark.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Fraunces:opsz,wght@9..144,600&family=Poppins:wght@800&display=swap" rel="stylesheet" />
   <link rel="preload" as="image" href="assets/images/hero-bg.webp" type="image/webp" />
+  <link rel="preload" as="image" href="assets/images/hero-books.webp" type="image/webp" />
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
-  <header class="hero" id="home">
-    <picture class="hero__bg">
-      <source srcset="assets/images/hero-bg.webp" type="image/webp" />
-      <img src="assets/images/hero-bg.jpg" alt="A family smiling together while reading a Binner photobook on the sofa" />
-    </picture>
+  <header class="hero" id="home" data-tone="dark">
+    <!-- Background slides: change every 3 seconds. data-tone sets dark or light text for that photo -->
+    <div class="hero__bg">
+      <picture class="slide slide--family is-active" data-tone="dark">
+        <source srcset="assets/images/hero-bg.webp" type="image/webp" />
+        <img src="assets/images/hero-bg.jpg" alt="A family smiling together while reading a Binner photobook on the sofa" />
+      </picture>
+      <picture class="slide slide--books" data-tone="light" aria-hidden="true">
+        <source srcset="assets/images/hero-books.webp" type="image/webp" />
+        <img src="assets/images/hero-books.jpg" alt="A stack of photobooks in brown, cream, black and blue linen covers on soft fabric" />
+      </picture>
+    </div>
 
     <nav class="nav" aria-label="Main">
       <a class="brand" href="#home" aria-label="Binner home">
-        <img class="brand__mark" src="assets/images/logo-mark-light.svg" alt="" width="40" height="55" />
+        <svg class="brand__mark" viewBox="540 380 850 1170" aria-hidden="true">
+          <path class="brand__mark-top" d="M553 390H1120s170 6 227 128c54 120 66 236-37 318-55 48-250 112-440 254C700 1236 553 1450 553 1450Z"/>
+          <path fill="#F75821" d="M553 1540s167-228 327-370c170-150 350-230 350-230s148 158 148 318c0 160-118 282-208 282Z"/>
+        </svg>
         <span class="brand__name">Binner</span>
       </a>
 
@@ -85,6 +96,29 @@
       track.appendChild(copy);
     });
     track.classList.add('is-looping');
+
+    // Background slider: next photo slides in from the right every 3 seconds
+    const hero = document.querySelector('.hero');
+    const slides = [...document.querySelectorAll('.slide')];
+    let current = 0;
+    let timer;
+    const SLIDE_MS = 900; // keep in step with the transition in style.css
+
+    function show(next) {
+      const prev = slides[current];
+      const incoming = slides[next];
+      prev.classList.replace('is-active', 'is-prev');
+      prev.setAttribute('aria-hidden', 'true');
+      incoming.classList.add('is-active');
+      incoming.removeAttribute('aria-hidden');
+      // switch text colours once the new photo covers about half the screen
+      setTimeout(() => (hero.dataset.tone = incoming.dataset.tone), SLIDE_MS * 0.4);
+      setTimeout(() => prev.classList.remove('is-prev'), SLIDE_MS);
+      current = next;
+    }
+    const start = () => { clearInterval(timer); timer = setInterval(() => show((current + 1) % slides.length), 3000); };
+    document.addEventListener('visibilitychange', () => (document.hidden ? clearInterval(timer) : start()));
+    if (slides.length > 1) start();
 
     const toggle = document.querySelector('.nav__toggle');
     const menu = document.getElementById('nav-menu');
