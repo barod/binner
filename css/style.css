@@ -1,3 +1,25 @@
+@font-face {
+  font-family: "Montserrat";
+  src: url("../assets/fonts/Montserrat-Black.woff2") format("woff2");
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Open Sans";
+  src: url("../assets/fonts/OpenSans-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Open Sans";
+  src: url("../assets/fonts/OpenSans-Semibold.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
   --navy: #00254c;
   --orange: #f75821;
@@ -10,8 +32,8 @@
   --logo-filter: brightness(0) invert(1);
   --fade: 0.45s ease;
   --gutter: clamp(1.25rem, 6.2vw, 6.5rem);
-  --font-body: "DM Sans", system-ui, sans-serif;
-  --font-display: "Poppins", "Arial Black", sans-serif;
+  --font-body: "Open Sans", system-ui, sans-serif;
+  --font-display: "Montserrat", "Arial Black", sans-serif;
   --font-brand: "Fraunces", Georgia, serif;
 }
 
@@ -227,7 +249,7 @@ ul { list-style: none; margin: 0; padding: 0; }
   gap: 1.25rem;
   margin: 0 0 1.75rem;
   font-size: clamp(0.8rem, 0.9vw, 0.95rem);
-  font-weight: 500;
+  font-weight: 400;
   letter-spacing: 0.04em;
   color: var(--ink-soft);
 }
@@ -241,7 +263,7 @@ ul { list-style: none; margin: 0; padding: 0; }
 .hero__title {
   margin: 0;
   font-family: var(--font-display);
-  font-weight: 800;
+  font-weight: 900;
   font-size: clamp(3rem, 5.6vw, 6.25rem);
   line-height: 1.02;
   letter-spacing: -0.015em;

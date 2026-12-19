@@ -9,14 +9,16 @@
   <link rel="icon" type="image/svg+xml" href="assets/images/logo-mark.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Fraunces:opsz,wght@9..144,600&family=Poppins:wght@800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&display=swap" rel="stylesheet" />
   <link rel="preload" as="image" href="assets/images/hero-bg.webp" type="image/webp" />
   <link rel="preload" as="image" href="assets/images/hero-books.webp" type="image/webp" />
+  <link rel="preload" as="font" href="assets/fonts/Montserrat-Black.woff2" type="font/woff2" crossorigin />
+  <link rel="preload" as="font" href="assets/fonts/OpenSans-Regular.woff2" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
   <header class="hero" id="home" data-tone="dark">
-    <!-- Background slides: change every 3 seconds. data-tone sets dark or light text for that photo -->
+    <!-- Background slides: change every 5 seconds. data-tone sets dark or light text for that photo -->
     <div class="hero__bg">
       <picture class="slide slide--family is-active" data-tone="dark">
         <source srcset="assets/images/hero-bg.webp" type="image/webp" />
@@ -97,7 +99,7 @@
     });
     track.classList.add('is-looping');
 
-    // Background slider: next photo slides in from the right every 3 seconds
+    // Background slider: next photo slides in from the right every 5 seconds
     const hero = document.querySelector('.hero');
     const slides = [...document.querySelectorAll('.slide')];
     let current = 0;
@@ -116,7 +118,7 @@
       setTimeout(() => prev.classList.remove('is-prev'), SLIDE_MS);
       current = next;
     }
-    const start = () => { clearInterval(timer); timer = setInterval(() => show((current + 1) % slides.length), 3000); };
+    const start = () => { clearInterval(timer); timer = setInterval(() => show((current + 1) % slides.length), 5000); };
     document.addEventListener('visibilitychange', () => (document.hidden ? clearInterval(timer) : start()));
     if (slides.length > 1) start();
 
