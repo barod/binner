@@ -99,17 +99,13 @@
 
       <div class="series-grid">
       <article class="series" data-series="linen" aria-labelledby="linen-name">
-        <div class="series__stage">
-          <div class="book" style="--w:21;--h:15;--t:4px">
-              <div class="book__cover book__cover--linen">
-                <span class="book__print">
-                  <small>The Story of</small>
-                  Us
-                  <small>2026</small>
-                </span>
-              </div>
+        <!-- Linen photos: the list for each orientation is LINEN_PHOTOS in the script at the bottom -->
+        <div class="series__stage series__stage--gallery">
+          <div class="series__visual">
+            <img class="gallery__main" src="assets/products/linen/landscape-brown.webp" alt="Landscape Linen Series photobook with a brown linen cover and gold corners" width="1100" height="1100" />
+            <p class="series__dim" aria-live="polite">Landscape · 21 × 15 cm</p>
           </div>
-          <p class="series__dim" aria-live="polite">Landscape · 21 × 15 cm</p>
+          <div class="gallery__thumbs" role="group" aria-label="Linen Series photos"></div>
         </div>
 
         <div class="series__body">
@@ -149,13 +145,15 @@
 
       <article class="series" data-series="paper" aria-labelledby="paper-name">
         <div class="series__stage">
-          <div class="book" style="--w:21;--h:15;--t:4px">
+          <div class="series__visual">
+            <div class="book" style="--w:21;--h:15;--t:4px">
               <div class="book__cover book__cover--paper">
                 <img src="assets/images/hero-bg.jpg" alt="" />
                 <span class="book__print">Our Story</span>
               </div>
+            </div>
+            <p class="series__dim" aria-live="polite">Landscape · 21 × 15 cm</p>
           </div>
-          <p class="series__dim" aria-live="polite">Landscape · 21 × 15 cm</p>
         </div>
 
         <div class="series__body">
@@ -231,7 +229,64 @@
     document.addEventListener('visibilitychange', () => (document.hidden ? clearInterval(timer) : start()));
     if (slides.length > 1) start();
 
-    // Products: update the book drawing and summary when an option is picked
+    // Linen Series photos for each orientation (first one is shown when the orientation is picked)
+    const LINEN_PHOTOS = {
+      landscape: [
+        ['landscape-brown', 'Brown linen cover with gold corners'],
+        ['landscape-ivory', 'Ivory linen cover with gold corners'],
+        ['landscape-black', 'Black linen cover with gold corners'],
+        ['landscape-cream', 'Cream linen cover with gold corners'],
+        ['landscape-open', 'Open landscape book showing a wedding photo spread, next to its cream cover'],
+        ['landscape-cover-detail', 'Close-up of the printed title on a cream linen cover'],
+        ['landscape-corner-detail', 'Close-up of the linen weave, page block and gold corner'],
+        ['landscape-page-detail', 'Close-up of the thick photo pages and gold corner'],
+      ],
+      portrait: [
+        ['portrait-black', 'Black linen cover with silver corners'],
+        ['portrait-cream', 'Cream linen cover with silver corners'],
+        ['portrait-navy', 'Navy linen cover with silver corners'],
+        ['portrait-brown', 'Brown linen cover with gold corners'],
+      ],
+      square: [
+        ['square-navy', 'Navy linen cover with silver corners'],
+        ['square-cream', 'Cream linen cover with silver corners'],
+        ['square-brown', 'Brown linen cover with silver corners'],
+        ['square-black', 'Black linen cover with silver corners'],
+        ['square-open', 'Open square book showing a wedding photo spread'],
+        ['square-page-detail', 'Close-up of a printed photo page inside the book'],
+      ],
+    };
+    const LINEN_DIR = 'assets/products/linen/';
+
+    function setLinenPhotos(card, size, label) {
+      const main = card.querySelector('.gallery__main');
+      const thumbs = card.querySelector('.gallery__thumbs');
+      const photos = LINEN_PHOTOS[size] || [];
+      const show = (i) => {
+        const [file, alt] = photos[i];
+        main.src = LINEN_DIR + file + '.webp';
+        main.alt = `${label} Linen Series photobook: ${alt.charAt(0).toLowerCase()}${alt.slice(1)}`;
+        thumbs.querySelectorAll('button').forEach((b, j) => b.setAttribute('aria-pressed', String(j === i)));
+      };
+      thumbs.innerHTML = '';
+      photos.forEach(([file, alt], i) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'gallery__thumb';
+        b.setAttribute('aria-label', alt);
+        const img = document.createElement('img');
+        img.src = LINEN_DIR + file + '-thumb.webp';
+        img.alt = '';
+        img.width = 200;
+        img.height = 200;
+        b.appendChild(img);
+        b.addEventListener('click', () => show(i));
+        thumbs.appendChild(b);
+      });
+      if (photos.length) show(0);
+    }
+
+    // Products: update the book drawing (Paper) and the summary when an option is picked
     document.querySelectorAll('.series').forEach((card) => {
       const book = card.querySelector('.book');
       const dim = card.querySelector('.series__dim');
@@ -241,13 +296,24 @@
         const pages = card.querySelector(`input[name="${id}-pages"]:checked`);
         const size = card.querySelector(`input[name="${id}-size"]:checked`);
         const label = size.closest('label').textContent.trim().replace(/\s+/g, ' ');
-        book.style.setProperty('--w', size.dataset.w);
-        book.style.setProperty('--h', size.dataset.h);
-        book.style.setProperty('--t', Math.max(3, Math.round(pages.value / 8)) + 'px');
+        if (book) {
+          book.style.setProperty('--w', size.dataset.w);
+          book.style.setProperty('--h', size.dataset.h);
+          book.style.setProperty('--t', Math.max(3, Math.round(pages.value / 8)) + 'px');
+        }
         dim.textContent = label.replace(/ (\d)/, ' · $1');
         summary.textContent = `${pages.value} pages · ${label}`;
       };
       card.addEventListener('change', update);
+      // Linen card: swap the photos when the orientation changes
+      if (card.querySelector('.gallery__main')) {
+        const showSize = () => {
+          const size = card.querySelector(`input[name="${id}-size"]:checked`);
+          setLinenPhotos(card, size.value, size.value.charAt(0).toUpperCase() + size.value.slice(1));
+        };
+        card.querySelectorAll(`input[name="${id}-size"]`).forEach((r) => r.addEventListener('change', showSize));
+        showSize();
+      }
       update();
     });
 

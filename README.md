@@ -30,5 +30,10 @@ set in the script at the bottom of `index.html` (`5000` ms).
 ### Products section
 
 Below the header, `#products` shows the Linen and Paper series. Page counts
-and sizes are the radio buttons inside each card in `index.html`; the book
-drawing is to scale (in cm) and gets thicker with more pages.
+and sizes are the radio buttons inside each card in `index.html`.
+
+- **Linen Series** shows product photos from `assets/products/linen/`, switched
+  by orientation. The list for each orientation is `LINEN_PHOTOS` in the script
+  at the bottom of `index.html` (file name without `.webp`, then a short
+  description). Each photo has a full image and a `-thumb.webp` thumbnail.
+- **Paper Series** shows a to-scale drawing that gets thicker with more pages.

@@ -391,13 +391,61 @@ ul { list-style: none; margin: 0; padding: 0; }
 /* Book drawing: drawn to scale in cm, so square is smaller than landscape */
 .series__stage {
   --k: clamp(0.62rem, 1.05vw, 0.9rem);
+  background: #efe6dd;
+}
+.series__visual {
   position: relative;
   display: grid;
   place-items: center;
-  height: calc(23 * var(--k) + 5.5rem);
+  aspect-ratio: 5 / 4;
   padding-bottom: 2.25rem;
-  background: #efe6dd;
+  overflow: hidden;
 }
+
+/* Linen photo gallery */
+.series__stage--gallery .series__visual { padding: 0; }
+.gallery__main {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+}
+.series__stage--gallery .series__dim {
+  left: 1rem;
+  right: auto;
+  top: 1rem;
+  bottom: auto;
+  padding: 0.35rem 0.8rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--p-ink);
+}
+.gallery__thumbs {
+  display: flex;
+  gap: 0.5rem;
+  padding: 0.75rem;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+.gallery__thumb {
+  flex: none;
+  width: 64px;
+  height: 64px;
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #e2d6cb;
+  cursor: pointer;
+  opacity: 0.75;
+  transition: opacity 0.2s ease, border-color 0.2s ease;
+}
+.gallery__thumb img { width: 100%; height: 100%; object-fit: cover; }
+.gallery__thumb:hover { opacity: 1; }
+.gallery__thumb[aria-pressed="true"] { border-color: var(--navy); opacity: 1; }
+.gallery__thumb:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
 .series__dim {
   position: absolute;
   left: 0;
