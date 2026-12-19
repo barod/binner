@@ -26,3 +26,9 @@ The header background changes every 5 seconds, sliding in from the right.
 Each slide in `index.html` has `data-tone="dark"` or `data-tone="light"`, which
 switches the text, logo and partner logos to suit that photo. The timing is
 set in the script at the bottom of `index.html` (`5000` ms).
+
+### Products section
+
+Below the header, `#products` shows the Linen and Paper series. Page counts
+and sizes are the radio buttons inside each card in `index.html`; the book
+drawing is to scale (in cm) and gets thicker with more pages.

@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Binner — Photobook Custom</title>
-  <meta name="claude:search" content="A website hero header for Binner, a custom photobook brand. It shows the Binner logo, a navigation bar, a large orange PHOTOBOOK CUSTOM headline and three feature highlights over background photos that slide every few seconds: a family reading a photobook on a sofa, and a stack of linen-covered photobooks on soft fabric. Also called a landing page hero or homepage banner." />
+  <meta name="claude:search" content="A website hero header for Binner, a custom photobook brand. It shows the Binner logo, a navigation bar, a large orange PHOTOBOOK CUSTOM headline and three feature highlights over background photos, followed by a products section comparing the Linen and Paper photobook series with page-count and size options and a book drawing that changes shape, that slide every few seconds: a family reading a photobook on a sofa, and a stack of linen-covered photobooks on soft fabric. Also called a landing page hero or homepage banner." />
   <meta name="description" content="Binner crafts premium custom photobooks, tailored to your style and made to keep your memories safe." />
   <link rel="icon" type="image/svg+xml" href="assets/images/logo-mark.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -88,6 +88,115 @@
     </section>
   </header>
 
+  <!-- Products: edit page counts and sizes in the radio buttons below -->
+  <section class="products" id="products" aria-labelledby="products-title">
+    <div class="products__inner">
+      <div class="products__head">
+        <p class="products__eyebrow">Products</p>
+        <h2 class="products__title" id="products-title">Two series, two covers</h2>
+        <p class="products__lead">Both series come in the same three sizes. The difference is the cover: <strong>Linen</strong> uses linen fabric with UV printing, <strong>Paper</strong> uses paper with digital printing.</p>
+      </div>
+
+      <div class="series-grid">
+      <article class="series" data-series="linen" aria-labelledby="linen-name">
+        <div class="series__stage">
+          <div class="book" style="--w:21;--h:15;--t:4px">
+              <div class="book__cover book__cover--linen">
+                <span class="book__print">
+                  <small>The Story of</small>
+                  Us
+                  <small>2026</small>
+                </span>
+              </div>
+          </div>
+          <p class="series__dim" aria-live="polite">Landscape · 21 × 15 cm</p>
+        </div>
+
+        <div class="series__body">
+          <h3 class="series__name" id="linen-name">Linen Series</h3>
+          <p class="series__blurb">A linen fabric cover with your title UV printed onto the weave. Soft to the touch and made to last.</p>
+
+          <dl class="series__specs">
+            <div><dt>Cover</dt><dd>Linen fabric</dd></div>
+            <div><dt>Printing</dt><dd>UV printed</dd></div>
+          </dl>
+
+          <fieldset class="series__option">
+            <legend>Number of pages</legend>
+            <div class="chips">
+              <label class="chip"><input type="radio" name="linen-pages" value="24" /><span>24</span></label>
+              <label class="chip"><input type="radio" name="linen-pages" value="32" checked /><span>32</span></label>
+              <label class="chip"><input type="radio" name="linen-pages" value="40" /><span>40</span></label>
+              <label class="chip"><input type="radio" name="linen-pages" value="56" /><span>56</span></label>
+            </div>
+          </fieldset>
+
+          <fieldset class="series__option">
+            <legend>Orientation</legend>
+            <div class="chips">
+              <label class="chip chip--size"><input type="radio" name="linen-size" value="landscape" data-w="21" data-h="15" checked /><span><i class="shape" style="--w:21;--h:15" aria-hidden="true"></i>Landscape <small>21 × 15 cm</small></span></label>
+              <label class="chip chip--size"><input type="radio" name="linen-size" value="portrait" data-w="15" data-h="21" /><span><i class="shape" style="--w:15;--h:21" aria-hidden="true"></i>Portrait <small>15 × 21 cm</small></span></label>
+              <label class="chip chip--size"><input type="radio" name="linen-size" value="square" data-w="15" data-h="15" /><span><i class="shape" style="--w:15;--h:15" aria-hidden="true"></i>Square <small>15 × 15 cm</small></span></label>
+            </div>
+          </fieldset>
+
+          <div class="series__foot">
+            <p class="series__summary">Linen Series · <span data-summary>32 pages · Landscape 21 × 15 cm</span></p>
+            <a class="btn" href="#contacts">Order this book</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="series" data-series="paper" aria-labelledby="paper-name">
+        <div class="series__stage">
+          <div class="book" style="--w:21;--h:15;--t:4px">
+              <div class="book__cover book__cover--paper">
+                <img src="assets/images/hero-bg.jpg" alt="" />
+                <span class="book__print">Our Story</span>
+              </div>
+          </div>
+          <p class="series__dim" aria-live="polite">Landscape · 21 × 15 cm</p>
+        </div>
+
+        <div class="series__body">
+          <h3 class="series__name" id="paper-name">Paper Series</h3>
+          <p class="series__blurb">A paper cover digitally printed edge to edge, so your favourite photo becomes the cover.</p>
+
+          <dl class="series__specs">
+            <div><dt>Cover</dt><dd>Paper</dd></div>
+            <div><dt>Printing</dt><dd>Digitally printed</dd></div>
+          </dl>
+
+          <fieldset class="series__option">
+            <legend>Number of pages</legend>
+            <div class="chips">
+              <label class="chip"><input type="radio" name="paper-pages" value="24" /><span>24</span></label>
+              <label class="chip"><input type="radio" name="paper-pages" value="32" checked /><span>32</span></label>
+              <label class="chip"><input type="radio" name="paper-pages" value="40" /><span>40</span></label>
+              <label class="chip"><input type="radio" name="paper-pages" value="56" /><span>56</span></label>
+              <label class="chip"><input type="radio" name="paper-pages" value="72" /><span>72</span></label>
+            </div>
+          </fieldset>
+
+          <fieldset class="series__option">
+            <legend>Orientation</legend>
+            <div class="chips">
+              <label class="chip chip--size"><input type="radio" name="paper-size" value="landscape" data-w="21" data-h="15" checked /><span><i class="shape" style="--w:21;--h:15" aria-hidden="true"></i>Landscape <small>21 × 15 cm</small></span></label>
+              <label class="chip chip--size"><input type="radio" name="paper-size" value="portrait" data-w="15" data-h="21" /><span><i class="shape" style="--w:15;--h:21" aria-hidden="true"></i>Portrait <small>15 × 21 cm</small></span></label>
+              <label class="chip chip--size"><input type="radio" name="paper-size" value="square" data-w="15" data-h="15" /><span><i class="shape" style="--w:15;--h:15" aria-hidden="true"></i>Square <small>15 × 15 cm</small></span></label>
+            </div>
+          </fieldset>
+
+          <div class="series__foot">
+            <p class="series__summary">Paper Series · <span data-summary>32 pages · Landscape 21 × 15 cm</span></p>
+            <a class="btn" href="#contacts">Order this book</a>
+          </div>
+        </div>
+      </article>
+      </div>
+    </div>
+  </section>
+
   <script>
     // Duplicate the partner list once so the scroll loops without a gap
     const track = document.querySelector('.partners__track');
@@ -121,6 +230,26 @@
     const start = () => { clearInterval(timer); timer = setInterval(() => show((current + 1) % slides.length), 5000); };
     document.addEventListener('visibilitychange', () => (document.hidden ? clearInterval(timer) : start()));
     if (slides.length > 1) start();
+
+    // Products: update the book drawing and summary when an option is picked
+    document.querySelectorAll('.series').forEach((card) => {
+      const book = card.querySelector('.book');
+      const dim = card.querySelector('.series__dim');
+      const summary = card.querySelector('[data-summary]');
+      const id = card.dataset.series;
+      const update = () => {
+        const pages = card.querySelector(`input[name="${id}-pages"]:checked`);
+        const size = card.querySelector(`input[name="${id}-size"]:checked`);
+        const label = size.closest('label').textContent.trim().replace(/\s+/g, ' ');
+        book.style.setProperty('--w', size.dataset.w);
+        book.style.setProperty('--h', size.dataset.h);
+        book.style.setProperty('--t', Math.max(3, Math.round(pages.value / 8)) + 'px');
+        dim.textContent = label.replace(/ (\d)/, ' · $1');
+        summary.textContent = `${pages.value} pages · ${label}`;
+      };
+      card.addEventListener('change', update);
+      update();
+    });
 
     const toggle = document.querySelector('.nav__toggle');
     const menu = document.getElementById('nav-menu');
